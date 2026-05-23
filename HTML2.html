@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCam Systems</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#5b2cff,#00bfff,#00ff95);
+background-size:400% 400%;
+animation:fondo 10s infinite alternate;
+min-height:100vh;
+}
+
+@keyframes fondo{
+
+0%{
+background-position:left;
+}
+
+100%{
+background-position:right;
+}
+
+}
+
+nav{
+
+background:rgba(0,0,0,.75);
+
+backdrop-filter:blur(10px);
+
+padding:15px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+position:sticky;
+
+top:0;
+
+z-index:1000;
+
+box-shadow:0 4px 20px rgba(0,0,0,.3);
+
+}
+
+.logo{
+
+color:white;
+
+font-size:32px;
+
+font-weight:bold;
+
+text-shadow:0 0 10px cyan;
+
+}
+
+.menu button{
+
+background:linear-gradient(
+45deg,
+#00c3ff,
+#6a00ff
+);
+
+border:none;
+
+color:white;
+
+padding:12px 20px;
+
+margin:5px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.5s;
+
+}
+
+.menu button:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 0 20px cyan;
+
+}
+
+.buscador{
+
+padding:13px;
+
+border-radius:30px;
+
+border:none;
+
+width:250px;
+
+font-size:16px;
+
+box-shadow:
+0 0 15px cyan;
+
+}
+
+.contenido{
+padding:30px;
+}
+
+.seccion{
+display:none;
+}
+
+.activa{
+display:block;
+}
+
+
+/* PORTADA */
+
+.portada{
+
+height:80vh;
+
+border-radius:30px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:
+linear-gradient(
+135deg,
+rgba(0,0,80,.8),
+rgba(0,180,255,.7)
+);
+
+backdrop-filter:blur(10px);
+
+color:white;
+
+box-shadow:
+0 0 30px cyan;
+
+}
+
+.portada h1{
+
+font-size:75px;
+
+text-shadow:
+0 0 20px cyan;
+
+}
+
+.portada p{
+
+font-size:28px;
+
+margin-top:20px;
+
+}
+
+.boton{
+
+margin-top:30px;
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:40px;
+
+font-size:22px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+45deg,
+#00ffb7,
+#00c3ff
+);
+
+transition:.5s;
+
+}
+
+.boton:hover{
+
+transform:scale(1.1);
+
+box-shadow:
+0 0 30px #00fff2;
+
+}
+
+
+
+.contenedor{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+margin-top:30px;
+
+}
+
+
+
+.recuadro{
+
+padding:30px;
+
+border-radius:25px;
+
+background:
+rgba(255,255,255,.85);
+
+backdrop-filter:blur(10px);
+
+box-shadow:
+0 0 20px rgba(0,0,0,.3);
+
+transition:.5s;
+
+}
+
+.recuadro:hover{
+
+transform:
+translateY(-10px)
+scale(1.05);
+
+box-shadow:
+0 0 30px cyan;
+
+}
+
+
+
+.final{
+
+padding:70px;
+
+border-radius:30px;
+
+text-align:center;
+
+color:white;
+
+font-size:25px;
+
+background:
+linear-gradient(
+45deg,
+#6a00ff,
+#00c3ff
+);
+
+box-shadow:
+0 0 30px cyan;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+SmartCam Systems
+
+</div>
+
+
+<input
+class="buscador"
+id="buscar"
+placeholder="Buscar apartado..."
+onkeypress="buscarApartado(event)"
+>
+
+
+<div class="menu">
+
+<button onclick="mostrar('inicio')">
+Inicio
+</button>
+
+<button onclick="mostrar('apartado1')">
+Misión y Visión
+</button>
+
+<button onclick="mostrar('apartado2')">
+Productos y Servicios
+</button>
+
+<button onclick="mostrar('apartado3')">
+Contacto
+</button>
+
+</div>
+
+</nav>
+
+
+
+<div class="contenido">
+
+
+<!-- INICIO -->
+
+<div id="inicio"
+class="seccion activa">
+
+<div class="portada">
+
+<h1>
+Seguridad Inteligente
+<br>
+para tu Negocio
+</h1>
+
+<p>
+Instalación • Mantenimiento • Monitoreo
+</p>
+
+<button class="boton"
+onclick="mostrar('apartado3')">
+
+Solicitar Cotización
+
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<!-- APARTADO 1 -->
+
+<div id="apartado1"
+class="seccion">
+
+<h1>Misión y Visión</h1>
+
+<div class="contenedor">
+
+<div class="recuadro">
+
+<h2>Misión</h2>
+
+<p>
+En SmartCam Systems, nuestra misión es mejorar la conectividady la seguridad de empresas y negocios mediante soluciones integrales que incluyen la optimización de redes, instalación de sistemas de videovigilancia y mantenimiento preventivo, brindando tecnología confiable, eficiencia operativa y tranquilidad a nuestros clientes.
+</p>
+
+</div>
+
+
+
+<div class="recuadro">
+
+<h2>Visión</h2>
+
+<p>
+"Ser una empresa líder en soluciones de seguridad y conectividad en México, reconocida por su innovación, confiabilidad y excelencia en el servicio, contribuyendo al crecimiento y protección de negocios mediante tecnoloaía inteligente."
+</p>
+
+</div>
+
+
+
+<div class="recuadro">
+
+<h2>Valores</h2>
+
+<p>
+Compromiso: Cumplimos con cada proyecto ofreciendo soluciones
+efectivas y a tiempo.
+Confianza: Generamos relaciones sólidas y seguras con nuestros clientes.
+Innovación: Utilizamos tecnología actual para brindar mejores resultados.
+Responsabilidad: Actuamos con ética y profesionalismo en cada servicio.
+Calidad: Garantizamos trabajos bien hechos y duraderos.
+Servicio al cliente: Escuchamos y atendemos las necesidades de cada cliente.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- APARTADO 2 -->
+
+<div id="apartado2"
+class="seccion">
+
+<h1>Productos y Servicios</h1>
+
+<div class="contenedor">
+
+<div class="recuadro">
+
+<h2>Camaras de seguridad</h2>
+
+<p>
+Instalacion profecional de camaras IP, analogicas y PTZ
+</p>
+
+</div>
+
+
+<div class="recuadro">
+
+<h2>Monitoreo 24/7</h2>
+
+<p>
+Sistemas de monitoreo remoto y grabacion en la nube
+</p>
+
+</div>
+
+
+<div class="recuadro">
+
+<h2>Redes y Conectividad</h2>
+
+<p>
+Redes estructuradas, control de acceso y mantenimiento
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+<!-- APARTADO 3 -->
+
+<div id="apartado3"
+class="seccion">
+
+<div class="final">
+
+<h1>
+CONTACTANOS
+</h1>
+
+<p>
+SmartCam Systems
+</p>
+
+<p>
+Conalep 236 - Matutino
+</p>
+
+<p>
+Teléfono: +52 555 123 4567
+Email: smartcamsystems@gmail.com
+</p>
+<p>
+Envianos mensaje
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function mostrar(id){
+
+let secciones=
+document.querySelectorAll(".seccion");
+
+secciones.forEach(sec=>{
+
+sec.classList.remove("activa");
+
+});
+
+document
+.getElementById(id)
+.classList.add("activa");
+
+}
+
+
+
+function buscarApartado(event){
+
+if(event.key==="Enter"){
+
+let valor=
+document
+.getElementById("buscar")
+.value
+.toLowerCase();
+
+
+
+if(
+
+valor.includes("apartado1")
+
+||
+
+valor.includes("mision")
+
+||
+
+valor.includes("visión")
+
+){
+
+mostrar("apartado1");
+
+}
+
+
+
+else if(
+
+valor.includes("apartado2")
+
+||
+
+valor.includes("productos")
+
+){
+
+mostrar("apartado2");
+
+}
+
+
+
+else if(
+
+valor.includes("apartado3")
+
+||
+
+valor.includes("contacto")
+
+||
+
+valor.includes("cotizacion")
+
+){
+
+mostrar("apartado3");
+
+}
+
+
+
+else{
+
+mostrar("inicio");
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
